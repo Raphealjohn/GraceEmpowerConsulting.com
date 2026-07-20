@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 60" role="img" aria-label="GraceEmpower Consulting">
+  <path d="M8 48 A 22 22 0 0 1 52 48" fill="none" stroke="#B9902F" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="52" cy="48" r="5" fill="#16302B"/>
+  <text x="68" y="42" font-family="Marcellus, Georgia, serif" font-size="30" fill="#16302B">Grace<tspan fill="#B9902F">Empower</tspan></text>
+  <text x="68" y="56" font-family="Figtree, Arial, sans-serif" font-size="10" letter-spacing="4" fill="#4C5C55">CONSULTING</text>
+</svg>

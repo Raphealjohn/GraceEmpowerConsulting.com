@@ -1,0 +1,48 @@
+# GraceEmpower Consulting — CI/CD
+# Every push to `main` triggers this pipeline from GitHub:
+#   1. validate — checks all HTML files for errors before anything ships
+#   2. deploy   — publishes the `site/` folder to GitHub Pages (the live website)
+
+name: Deploy website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # allows manual re-deploys from the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate HTML
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run html-validate on all pages
+        run: npx --yes html-validate "site/**/*.html"
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: validate
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
